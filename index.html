@@ -9,32 +9,36 @@
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-color: #F4EFE6;
-            --surface-color: #FBF8F3;
-            --card-bg: #E8E0D0;
-            --text-color: #263123;
-            --muted-text: #5E6A5B;
-            --accent: #3B593F;
-            --accent-hover: #2C442F;
-            --warm-accent: #C58B66;
-            --border-color: rgba(38, 49, 35, 0.14);
-            --nav-bg: rgba(244, 239, 230, 0.88);
-            --shadow-soft: 0 14px 32px rgba(38, 49, 35, 0.08);
+            --bg-color: #F3F8F1;
+            --surface-color: #FFFFFF;
+            --card-bg: #E6F1E2;
+            --text-color: #132A13;
+            --muted-text: #466346;
+            --grass-primary: #2E8B2E;
+            --grass-hover: #236E23;
+            --grass-bright: #4CAF50;
+            --grass-soft: rgba(46, 139, 46, 0.14);
+            --border-color: rgba(19, 42, 19, 0.14);
+            --bar-bg: #1B4D1B;
+            --bar-text: #F4F9F2;
+            --shadow-soft: 0 12px 28px rgba(19, 42, 19, 0.08);
         }
 
         @media (prefers-color-scheme: dark) {
             :root {
-                --bg-color: #1B2419;
-                --surface-color: #232F21;
-                --card-bg: #2C3B29;
-                --text-color: #F4EFE6;
-                --muted-text: #B9C2B3;
-                --accent: #7DA383;
-                --accent-hover: #92B898;
-                --warm-accent: #C58B66;
-                --border-color: rgba(244, 239, 230, 0.14);
-                --nav-bg: rgba(27, 36, 25, 0.88);
-                --shadow-soft: 0 14px 32px rgba(0, 0, 0, 0.28);
+                --bg-color: #0E1F0E;
+                --surface-color: #152B15;
+                --card-bg: #1C371C;
+                --text-color: #ECF6EA;
+                --muted-text: #A6C4A6;
+                --grass-primary: #48A842;
+                --grass-hover: #5CC256;
+                --grass-bright: #66BB6A;
+                --grass-soft: rgba(72, 168, 66, 0.18);
+                --border-color: rgba(236, 246, 234, 0.14);
+                --bar-bg: #112611;
+                --bar-text: #ECF6EA;
+                --shadow-soft: 0 14px 32px rgba(0, 0, 0, 0.35);
             }
         }
 
@@ -53,6 +57,7 @@
             color: var(--text-color);
             font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
             line-height: 1.65;
+            background-image: radial-gradient(circle at 85% 8%, var(--grass-soft), transparent 40%);
         }
 
         h1, h2, h3 {
@@ -62,59 +67,64 @@
         }
 
         .container {
-            max-width: 1060px;
+            max-width: 1080px;
             margin: 0 auto;
             padding: 0 24px;
         }
 
-        /* Top Navigation */
-        .nav-wrap {
+        /* Standard Full-Width Menu Bar */
+        header.site-header {
             position: sticky;
-            top: 16px;
+            top: 0;
             z-index: 50;
-            padding: 0 16px;
+            background-color: var(--bar-bg);
+            color: var(--bar-text);
+            border-bottom: 2px solid var(--grass-bright);
         }
 
-        nav {
-            max-width: 860px;
+        .menu-bar {
+            max-width: 1080px;
             margin: 0 auto;
-            padding: 12px 22px;
-            border-radius: 999px;
-            background: var(--nav-bg);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border: 1px solid var(--border-color);
-            box-shadow: var(--shadow-soft);
+            padding: 0 24px;
+            min-height: 62px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 16px;
+            gap: 24px;
+            flex-wrap: wrap;
         }
 
         .brand-name {
             font-family: 'Fraunces', Georgia, serif;
             font-weight: 700;
-            font-size: 1.05rem;
-            color: var(--text-color);
+            font-size: 1.15rem;
+            color: var(--bar-text);
             text-decoration: none;
+            padding: 14px 0;
         }
 
-        .nav-links {
+        .menu-links {
             display: flex;
             align-items: center;
-            gap: 20px;
+            list-style: none;
+            gap: 8px;
             flex-wrap: wrap;
         }
 
-        .nav-links a {
+        .menu-links a {
+            display: block;
+            padding: 18px 12px;
             text-decoration: none;
-            color: var(--text-color);
-            font-size: 0.9rem;
+            color: var(--bar-text);
+            font-size: 0.92rem;
             font-weight: 500;
+            border-bottom: 3px solid transparent;
+            transition: color 0.15s ease, border-color 0.15s ease;
         }
 
-        .nav-links a:hover {
-            color: var(--warm-accent);
+        .menu-links a:hover {
+            color: var(--grass-bright);
+            border-bottom-color: var(--grass-bright);
         }
 
         section {
@@ -123,7 +133,7 @@
 
         .section-header {
             max-width: 720px;
-            margin-bottom: 36px;
+            margin-bottom: 34px;
         }
 
         .section-header h2 {
@@ -138,17 +148,18 @@
 
         /* Hero */
         .hero {
-            padding-top: 64px;
+            padding-top: 68px;
             padding-bottom: 56px;
         }
 
         .area-badge {
             display: inline-block;
             padding: 6px 14px;
-            border-radius: 999px;
+            border-radius: 6px;
             background: var(--card-bg);
             border: 1px solid var(--border-color);
-            color: var(--warm-accent);
+            border-left: 4px solid var(--grass-primary);
+            color: var(--grass-primary);
             font-size: 0.82rem;
             font-weight: 700;
             letter-spacing: 0.04em;
@@ -157,7 +168,7 @@
         }
 
         .hero h1 {
-            font-size: clamp(2.3rem, 5vw, 3.5rem);
+            font-size: clamp(2.35rem, 5vw, 3.55rem);
             max-width: 19ch;
             margin-bottom: 18px;
         }
@@ -178,26 +189,26 @@
         .btn, .btn-outline {
             display: inline-block;
             padding: 13px 22px;
-            border-radius: 999px;
+            border-radius: 8px;
             font-weight: 600;
             font-size: 0.95rem;
             text-decoration: none;
-            border: 1px solid var(--accent);
+            border: 1px solid var(--grass-primary);
             transition: transform 0.15s ease, background-color 0.2s ease;
         }
 
         .btn {
-            background-color: var(--accent);
+            background-color: var(--grass-primary);
             color: #ffffff;
         }
 
         .btn:hover {
-            background-color: var(--accent-hover);
+            background-color: var(--grass-hover);
             transform: translateY(-1px);
         }
 
         .btn-outline {
-            background-color: transparent;
+            background-color: var(--surface-color);
             color: var(--text-color);
         }
 
@@ -221,7 +232,8 @@
         .card {
             background: var(--surface-color);
             border: 1px solid var(--border-color);
-            border-radius: 18px;
+            border-top: 4px solid var(--grass-primary);
+            border-radius: 14px;
             padding: 28px;
             box-shadow: var(--shadow-soft);
         }
@@ -242,14 +254,15 @@
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.05em;
-            color: var(--warm-accent);
+            color: var(--grass-primary);
             margin-bottom: 8px;
         }
 
         .note-box {
             background: var(--card-bg);
-            border: 1px dashed var(--border-color);
-            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--grass-primary);
+            border-radius: 12px;
             padding: 24px;
             color: var(--muted-text);
             font-size: 0.96rem;
@@ -265,22 +278,22 @@
     </style>
 </head>
 <body>
-    <div class="nav-wrap">
-        <nav aria-label="Primary Navigation">
+    <header class="site-header">
+        <nav class="menu-bar" aria-label="Primary Menu">
             <a href="#top" class="brand-name">Trinity Landscaping</a>
-            <div class="nav-links">
-                <a href="#services">Services</a>
-                <a href="#area">Service Area</a>
-                <a href="#extras">Facebook &amp; Blog</a>
-                <a href="#pitch-notes">Demo Notes</a>
-            </div>
+            <ul class="menu-links">
+                <li><a href="#services">Services</a></li>
+                <li><a href="#area">Service Area</a></li>
+                <li><a href="#extras">Facebook &amp; Blog</a></li>
+                <li><a href="#pitch-notes">Demo Notes</a></li>
+            </ul>
         </nav>
-    </div>
+    </header>
 
     <main id="top" class="container">
         <!-- Hero -->
         <section class="hero">
-            <div class="area-badge">Kennett • Toughkenamon • Tri-State Line</div>
+            <div class="area-badge">Kennett &bull; Toughkenamon &bull; Tri-State Line</div>
             <h1>Reliable landscaping &amp; snow plowing without the runaround.</h1>
             <p>Trinity Landscaping provides full-service landscaping and dependable snow plowing for properties in Kennett, Toughkenamon, and around the tri-state line—built so Andrew can stay focused on job sites while local homeowners and businesses get clear information fast.</p>
             <div class="btn-group">
@@ -320,4 +333,50 @@
                 <h2>Where Trinity Landscaping Works</h2>
                 <p>Focused local coverage so nearby customers know right away they are in your service zone.</p>
             </div>
-            <div class="grid-2
+            <div class="grid-2">
+                <div class="card">
+                    <h3>Kennett &amp; Toughkenamon</h3>
+                    <p>Dedicated local landscaping and snow plowing coverage right around Kennett and Toughkenamon.</p>
+                </div>
+                <div class="card">
+                    <h3>Around the Tri-State Line</h3>
+                    <p>Serving nearby properties across the tri-state line with straightforward, dependable seasonal work.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Optional Add-Ons for Pitch -->
+        <section id="extras">
+            <div class="section-header">
+                <h2>Optional Add-Ons: Facebook Management &amp; Blog Posts</h2>
+                <p>Practical ways to keep Trinity Landscaping visible locally without Andrew having to write posts or manage social media himself.</p>
+            </div>
+            <div class="grid-2">
+                <div class="card">
+                    <span class="tag-pill">Add-On Option</span>
+                    <h3>Facebook Account Management</h3>
+                    <p>Consistent local posts—like seasonal reminders, snow plowing updates, and completed job highlights—to keep the page active and recognizable in the community.</p>
+                </div>
+                <div class="card">
+                    <span class="tag-pill">Add-On Option</span>
+                    <h3>Helpful Local Blog Posts</h3>
+                    <p>Straightforward seasonal articles and local tips (such as lawn care and winter prep) that support local search visibility and give you ready-to-share content.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pitch / Placeholder Contact Note -->
+        <section id="pitch-notes">
+            <div class="note-box">
+                <strong>Starter Demo Note:</strong> This preview was created as a starter concept for Trinity Landscaping (Andrew's Company) with no phone number or email address published yet. Once Andrew is ready, we can plug in his preferred contact info, photos, and package details.
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>Trinity Landscaping Starter Demo — Kennett, Toughkenamon &amp; around the tri-state line.</p>
+        </div>
+    </footer>
+</body>
+</html>
