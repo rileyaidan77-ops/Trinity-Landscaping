@@ -373,27 +373,6 @@
             font-size: 1.02rem;
         }
 
-        .card-link {
-            display: inline-block;
-            margin-top: 14px;
-            font-family: var(--font-body);
-            font-weight: 600;
-            color: var(--accent-indigo);
-            text-decoration: none;
-            border-bottom: 1px solid currentColor;
-            padding-bottom: 2px;
-        }
-
-        @media (prefers-color-scheme: dark) {
-            .card-link {
-                color: var(--accent-lime);
-            }
-        }
-
-        .card-link:hover {
-            opacity: 0.82;
-        }
-
         .tag-pill {
             display: inline-block;
             font-family: var(--font-heading);
@@ -404,7 +383,7 @@
             margin-bottom: 8px;
         }
 
-        /* Unified Facebook + Blog Section */
+        /* Unified Facebook Placeholders + Blog Section */
         .hub-card {
             background: var(--surface-color);
             border: 1px solid var(--border-color);
@@ -416,31 +395,45 @@
             gap: 24px;
         }
 
-        .fb-plugin-shell {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 18px;
-            overflow: hidden;
-        }
-
-        .embedded-posts-grid {
+        .placeholder-posts-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
             gap: 18px;
         }
 
-        .post-embed-slot {
+        .post-placeholder {
             background: var(--card-bg);
-            border: 1px solid var(--border-color);
+            border: 2px dashed var(--border-color);
             border-top: 3px solid var(--accent-lime);
             border-radius: 12px;
-            padding: 18px;
-            min-height: 210px;
+            padding: 24px 20px;
+            min-height: 220px;
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
-            gap: 12px;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            gap: 8px;
+        }
+
+        .post-placeholder-title {
+            font-family: var(--font-heading);
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-color);
+        }
+
+        .post-placeholder-sub {
+            font-family: var(--font-body);
+            font-size: 0.96rem;
+            color: var(--muted-text);
+        }
+
+        .hub-cta-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 14px;
         }
 
         .hub-blog-divider {
@@ -599,12 +592,6 @@
             font-weight: 400;
             color: var(--bar-text);
             opacity: 0.85;
-        }
-
-        .gallery-frame img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
         }
 
         .gallery-caption {
@@ -801,9 +788,6 @@
     </style>
 </head>
 <body>
-    <div id="fb-root"></div>
-    <script async defer crossorigin="anonymous" src="https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v26.0"></script>
-
     <header class="site-header" id="site-header">
         <nav class="menu-bar" aria-label="Primary Menu">
             <ul class="menu-links">
@@ -876,56 +860,37 @@
             </div>
         </section>
 
-        <!-- 4. Facebook and Blog (Single Combined Section) -->
+        <!-- 4. Facebook Placeholders & Blog (Single Section) -->
         <section id="extras" class="reveal">
             <div class="section-header">
                 <h2>Facebook and Blog</h2>
-                <p>Follow Trinity Landscapes, LLC on Facebook for timeline updates and embedded posts, with seasonal guides coming soon.</p>
+                <p>Upcoming Facebook post slots for Trinity Landscapes, LLC, with seasonal lawn and winter guides coming soon.</p>
             </div>
 
             <div class="hub-card">
                 <div>
                     <span class="tag-pill">Social</span>
-                    <h3>Facebook Page &amp; Embedded Posts</h3>
-                    <p>Browse the page timeline below and paste Andrew's three most recent public post URLs into the embed slots so they render directly on the page.</p>
+                    <h3>Facebook Posts</h3>
+                    <p>Placeholder slots for Andrew's upcoming Facebook updates.</p>
                 </div>
 
-                <div class="fb-plugin-shell">
-                    <div class="fb-page"
-                         data-href="https://www.facebook.com/profile.php?id=100054312319740"
-                         data-tabs="timeline"
-                         data-width="500"
-                         data-height="420"
-                         data-adapt-container-width="true"
-                         data-lazy="true">
-                        <blockquote cite="https://www.facebook.com/profile.php?id=100054312319740" class="fb-xfbml-parse-ignore">
-                            <a href="https://www.facebook.com/profile.php?id=100054312319740" target="_blank" rel="noopener noreferrer">Trinity Landscapes, LLC on Facebook</a>
-                        </blockquote>
+                <div class="placeholder-posts-grid" aria-label="Facebook Post Placeholders">
+                    <div class="post-placeholder">
+                        <div class="post-placeholder-title">Post Placeholder 1</div>
+                        <div class="post-placeholder-sub">Ready for future Facebook post</div>
+                    </div>
+                    <div class="post-placeholder">
+                        <div class="post-placeholder-title">Post Placeholder 2</div>
+                        <div class="post-placeholder-sub">Ready for future Facebook post</div>
+                    </div>
+                    <div class="post-placeholder">
+                        <div class="post-placeholder-title">Post Placeholder 3</div>
+                        <div class="post-placeholder-sub">Ready for future Facebook post</div>
                     </div>
                 </div>
 
-                <div class="embedded-posts-grid" aria-label="Embedded Facebook Post Slots">
-                    <div class="post-embed-slot">
-                        <div class="fb-post"
-                             data-href="https://www.facebook.com/profile.php?id=100054312319740"
-                             data-width="350"
-                             data-lazy="true"></div>
-                        <a href="https://www.facebook.com/profile.php?id=100054312319740" target="_blank" rel="noopener noreferrer" class="card-link">Replace with Post 1 URL on Facebook</a>
-                    </div>
-                    <div class="post-embed-slot">
-                        <div class="fb-post"
-                             data-href="https://www.facebook.com/profile.php?id=100054312319740"
-                             data-width="350"
-                             data-lazy="true"></div>
-                        <a href="https://www.facebook.com/profile.php?id=100054312319740" target="_blank" rel="noopener noreferrer" class="card-link">Replace with Post 2 URL on Facebook</a>
-                    </div>
-                    <div class="post-embed-slot">
-                        <div class="fb-post"
-                             data-href="https://www.facebook.com/profile.php?id=100054312319740"
-                             data-width="350"
-                             data-lazy="true"></div>
-                        <a href="https://www.facebook.com/profile.php?id=100054312319740" target="_blank" rel="noopener noreferrer" class="card-link">Replace with Post 3 URL on Facebook</a>
-                    </div>
+                <div class="hub-cta-row">
+                    <a href="https://www.facebook.com/profile.php?id=100054312319740" target="_blank" rel="noopener noreferrer" class="btn">Visit Facebook Page</a>
                 </div>
 
                 <div class="hub-blog-divider">
