@@ -4,44 +4,49 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Trinity Landscaping | Landscaping &amp; Snow Plowing — Kennett, Toughkenamon &amp; Tri-State Line</title>
+    <link rel="icon" type="image/jpeg" href="trinity-logo.jpg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-color: #F3F8F1;
+            --bg-color: #F4F6FC;
             --surface-color: #FFFFFF;
-            --card-bg: #E6F1E2;
-            --text-color: #132A13;
-            --muted-text: #466346;
-            --grass-primary: #2E8B2E;
-            --grass-hover: #236E23;
-            --grass-bright: #4CAF50;
-            --grass-soft: rgba(46, 139, 46, 0.14);
-            --border-color: rgba(19, 42, 19, 0.14);
-            --bar-bg: #1B4D1B;
-            --bar-text: #F4F9F2;
-            --shadow-soft: 0 12px 28px rgba(19, 42, 19, 0.08);
-            --shadow-lift: 0 22px 42px rgba(19, 42, 19, 0.15);
+            --card-bg: #E8ECFA;
+            --text-color: #1E1838;
+            --muted-text: #47476B;
+            --accent-indigo: #4356BD;
+            --accent-indigo-hover: #33439C;
+            --accent-lime: #7ED957;
+            --accent-lime-deep: #4A9E28;
+            --accent-soft: rgba(67, 86, 189, 0.14);
+            --lime-soft: rgba(126, 217, 87, 0.22);
+            --border-color: rgba(30, 24, 56, 0.15);
+            --bar-bg: #1E1838;
+            --bar-text: #F4F6FC;
+            --shadow-soft: 0 12px 28px rgba(30, 24, 56, 0.1);
+            --shadow-lift: 0 22px 42px rgba(30, 24, 56, 0.18);
             --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         @media (prefers-color-scheme: dark) {
             :root {
-                --bg-color: #0E1F0E;
-                --surface-color: #152B15;
-                --card-bg: #1C371C;
-                --text-color: #ECF6EA;
-                --muted-text: #A6C4A6;
-                --grass-primary: #48A842;
-                --grass-hover: #5CC256;
-                --grass-bright: #66BB6A;
-                --grass-soft: rgba(72, 168, 66, 0.18);
-                --border-color: rgba(236, 246, 234, 0.14);
-                --bar-bg: #112611;
-                --bar-text: #ECF6EA;
-                --shadow-soft: 0 14px 32px rgba(0, 0, 0, 0.35);
-                --shadow-lift: 0 24px 48px rgba(0, 0, 0, 0.52);
+                --bg-color: #141026;
+                --surface-color: #1E1838;
+                --card-bg: #29224B;
+                --text-color: #F4F6FC;
+                --muted-text: #C4C9E8;
+                --accent-indigo: #4356BD;
+                --accent-indigo-hover: #586CD6;
+                --accent-lime: #7ED957;
+                --accent-lime-deep: #7ED957;
+                --accent-soft: rgba(67, 86, 189, 0.28);
+                --lime-soft: rgba(126, 217, 87, 0.16);
+                --border-color: rgba(244, 246, 252, 0.16);
+                --bar-bg: #1E1838;
+                --bar-text: #F4F6FC;
+                --shadow-soft: 0 14px 32px rgba(0, 0, 0, 0.42);
+                --shadow-lift: 0 24px 48px rgba(0, 0, 0, 0.6);
             }
         }
 
@@ -60,7 +65,9 @@
             color: var(--text-color);
             font-family: 'Fira Sans', system-ui, -apple-system, sans-serif;
             line-height: 1.65;
-            background-image: radial-gradient(circle at 85% 8%, var(--grass-soft), transparent 40%);
+            background-image:
+                radial-gradient(circle at 86% 8%, var(--lime-soft), transparent 38%),
+                radial-gradient(circle at 14% 18%, var(--accent-soft), transparent 42%);
             overflow-x: hidden;
         }
 
@@ -83,22 +90,21 @@
             z-index: 50;
             background-color: var(--bar-bg);
             color: var(--bar-text);
-            border-bottom: 2px solid rgba(102, 187, 106, 0.35);
+            border-bottom: 2px solid rgba(126, 217, 87, 0.55);
             transition: box-shadow 0.3s var(--ease-spring), background-color 0.3s ease;
         }
 
         header.site-header.scrolled {
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.24);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.32);
         }
 
-        /* Subtle scroll progress meter */
         .scroll-progress {
             position: absolute;
             left: 0;
             bottom: -2px;
             height: 3px;
             width: 0%;
-            background: linear-gradient(90deg, var(--grass-bright), #A5E89B);
+            background: linear-gradient(90deg, var(--accent-lime), var(--accent-indigo));
             transition: width 0.08s linear;
             pointer-events: none;
         }
@@ -107,7 +113,7 @@
             max-width: 1080px;
             margin: 0 auto;
             padding: 0 24px;
-            min-height: 70px;
+            min-height: 74px;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -141,7 +147,7 @@
             right: 13px;
             bottom: 0;
             height: 3px;
-            background-color: var(--grass-bright);
+            background-color: var(--accent-lime);
             transform: scaleX(0);
             transform-origin: center;
             transition: transform 0.28s var(--ease-spring);
@@ -149,7 +155,7 @@
 
         .menu-links a:hover,
         .menu-links a:focus-visible {
-            color: var(--grass-bright);
+            color: var(--accent-lime);
             outline: none;
         }
 
@@ -158,7 +164,6 @@
             transform: scaleX(1);
         }
 
-        /* Bigger Brand Name on the Top Right */
         .brand-name {
             order: 2;
             margin-left: auto;
@@ -168,37 +173,31 @@
             letter-spacing: -0.02em;
             color: var(--bar-text);
             text-decoration: none;
-            padding: 12px 0 12px 14px;
-            border-left: 2px solid rgba(102, 187, 106, 0.45);
+            padding: 10px 0 10px 14px;
+            border-left: 2px solid rgba(126, 217, 87, 0.55);
             display: inline-flex;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
             transition: color 0.25s var(--ease-spring), transform 0.25s var(--ease-spring), text-shadow 0.25s var(--ease-spring);
         }
 
-        .brand-name::before {
-            content: "";
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            background-color: var(--grass-bright);
-            box-shadow: 0 0 0 0 rgba(102, 187, 106, 0.55);
-            transition: transform 0.3s var(--ease-spring), box-shadow 0.3s var(--ease-spring);
+        .brand-logo {
+            width: 42px;
+            height: 42px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid rgba(126, 217, 87, 0.65);
+            flex-shrink: 0;
         }
 
         .brand-name:hover {
-            color: #C7F5C2;
+            color: var(--accent-lime);
             transform: translateY(-1px);
-            text-shadow: 0 0 18px rgba(102, 187, 106, 0.35);
-        }
-
-        .brand-name:hover::before {
-            transform: scale(1.25);
-            box-shadow: 0 0 0 6px rgba(102, 187, 106, 0.18);
+            text-shadow: 0 0 18px rgba(126, 217, 87, 0.35);
         }
 
         section {
-            padding: 72px 0;
+            padding: 68px 0;
         }
 
         .section-header {
@@ -216,9 +215,64 @@
             font-size: 1.02rem;
         }
 
+        /* Top Gallery Strip */
+        .top-gallery {
+            padding-top: 44px;
+            padding-bottom: 24px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 18px;
+        }
+
+        .gallery-tile {
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-top: 4px solid var(--accent-indigo);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            transition: transform 0.32s var(--ease-spring), box-shadow 0.32s var(--ease-spring), border-top-color 0.25s ease;
+        }
+
+        .gallery-tile:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lift);
+            border-top-color: var(--accent-lime);
+        }
+
+        .gallery-frame {
+            aspect-ratio: 16 / 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--bar-bg), var(--accent-indigo));
+            color: var(--accent-lime);
+            font-weight: 700;
+            font-size: 0.92rem;
+            letter-spacing: 0.03em;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .gallery-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .gallery-caption {
+            padding: 12px 16px;
+            font-size: 0.9rem;
+            color: var(--muted-text);
+            font-weight: 500;
+        }
+
         /* Hero */
         .hero {
-            padding-top: 68px;
+            padding-top: 52px;
             padding-bottom: 56px;
         }
 
@@ -228,14 +282,20 @@
             border-radius: 6px;
             background: var(--card-bg);
             border: 1px solid var(--border-color);
-            border-left: 4px solid var(--grass-primary);
-            color: var(--grass-primary);
+            border-left: 4px solid var(--accent-lime);
+            color: var(--accent-indigo);
             font-size: 0.82rem;
             font-weight: 700;
             letter-spacing: 0.04em;
             text-transform: uppercase;
             margin-bottom: 18px;
             transition: transform 0.25s var(--ease-spring);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .area-badge {
+                color: var(--accent-lime);
+            }
         }
 
         .area-badge:hover {
@@ -269,7 +329,7 @@
             font-weight: 600;
             font-size: 0.95rem;
             text-decoration: none;
-            border: 1px solid var(--grass-primary);
+            border: 1px solid var(--accent-indigo);
             transition:
                 transform 0.26s var(--ease-spring),
                 background-color 0.22s ease,
@@ -278,15 +338,16 @@
         }
 
         .btn {
-            background-color: var(--grass-primary);
+            background-color: var(--accent-indigo);
             color: #ffffff;
-            box-shadow: 0 6px 16px rgba(46, 139, 46, 0.22);
+            box-shadow: 0 6px 16px rgba(67, 86, 189, 0.28);
         }
 
         .btn:hover {
-            background-color: var(--grass-hover);
+            background-color: var(--accent-indigo-hover);
+            border-color: var(--accent-lime);
             transform: translateY(-2px);
-            box-shadow: 0 12px 24px rgba(46, 139, 46, 0.3);
+            box-shadow: 0 12px 24px rgba(67, 86, 189, 0.36);
         }
 
         .btn:active, .btn-outline:active {
@@ -300,8 +361,9 @@
 
         .btn-outline:hover {
             background-color: var(--card-bg);
+            border-color: var(--accent-lime);
             transform: translateY(-2px);
-            box-shadow: 0 10px 20px rgba(19, 42, 19, 0.1);
+            box-shadow: 0 10px 20px rgba(30, 24, 56, 0.14);
         }
 
         /* Cards & Grids */
@@ -320,7 +382,7 @@
         .card {
             background: var(--surface-color);
             border: 1px solid var(--border-color);
-            border-top: 4px solid var(--grass-primary);
+            border-top: 4px solid var(--accent-indigo);
             border-radius: 14px;
             padding: 28px;
             box-shadow: var(--shadow-soft);
@@ -333,7 +395,7 @@
         .card:hover {
             transform: translateY(-6px);
             box-shadow: var(--shadow-lift);
-            border-top-color: var(--grass-bright);
+            border-top-color: var(--accent-lime);
         }
 
         .card h3 {
@@ -343,7 +405,13 @@
         }
 
         .card:hover h3 {
-            color: var(--grass-primary);
+            color: var(--accent-indigo);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .card:hover h3 {
+                color: var(--accent-lime);
+            }
         }
 
         .card p {
@@ -357,14 +425,14 @@
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.05em;
-            color: var(--grass-primary);
+            color: var(--accent-lime-deep);
             margin-bottom: 8px;
         }
 
         .note-box {
             background: var(--card-bg);
             border: 1px solid var(--border-color);
-            border-left: 4px solid var(--grass-primary);
+            border-left: 4px solid var(--accent-lime);
             border-radius: 12px;
             padding: 24px;
             color: var(--muted-text);
@@ -397,6 +465,20 @@
             font-size: 0.9rem;
         }
 
+        .footer-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .footer-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+
         @media (max-width: 760px) {
             .menu-bar {
                 padding: 10px 20px;
@@ -421,7 +503,7 @@
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
             .reveal { opacity: 1; transform: none; transition: none; }
-            .card, .btn, .btn-outline, .brand-name, .menu-links a, .note-box { transition: none; }
+            .card, .btn, .btn-outline, .brand-name, .menu-links a, .note-box, .gallery-tile { transition: none; }
         }
     </style>
 </head>
@@ -429,25 +511,51 @@
     <header class="site-header" id="site-header">
         <nav class="menu-bar" aria-label="Primary Menu">
             <ul class="menu-links">
+                <li><a href="#gallery">Gallery</a></li>
                 <li><a href="#services">Services</a></li>
                 <li><a href="#area">Service Area</a></li>
                 <li><a href="#extras">Facebook &amp; Blog</a></li>
                 <li><a href="#pitch-notes">Demo Notes</a></li>
             </ul>
-            <a href="#top" class="brand-name">Trinity Landscaping</a>
+            <a href="#top" class="brand-name">
+                <img src="trinity-logo.jpg" alt="Trinity Landscaping, LLC logo" class="brand-logo">
+                <span>Trinity Landscaping</span>
+            </a>
         </nav>
         <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
     </header>
 
     <main id="top" class="container">
+        <!-- Top Gallery Section -->
+        <section id="gallery" class="top-gallery reveal">
+            <div class="section-header">
+                <h2>Gallery</h2>
+                <p>Job-site photo slots ready for Andrew's landscaping, property cleanups, and snow-plowing work.</p>
+            </div>
+            <div class="gallery-grid">
+                <article class="gallery-tile">
+                    <div class="gallery-frame">Photo Slot 01 &bull; Lawn &amp; Edging</div>
+                    <div class="gallery-caption">Add finished turf photo</div>
+                </article>
+                <article class="gallery-tile">
+                    <div class="gallery-frame">Photo Slot 02 &bull; Beds &amp; Mulch</div>
+                    <div class="gallery-caption">Add seasonal cleanup photo</div>
+                </article>
+                <article class="gallery-tile">
+                    <div class="gallery-frame">Photo Slot 03 &bull; Snow Plowing</div>
+                    <div class="gallery-caption">Add winter clearing photo</div>
+                </article>
+            </div>
+        </section>
+
         <!-- Hero -->
         <section class="hero reveal">
             <div class="area-badge">Kennett &bull; Toughkenamon &bull; Tri-State Line</div>
             <h1>Reliable landscaping &amp; snow plowing without the runaround.</h1>
             <p>Trinity Landscaping provides full-service landscaping and dependable snow plowing for properties in Kennett, Toughkenamon, and around the tri-state line—built so Andrew can stay focused on job sites while local homeowners and businesses get clear information fast.</p>
             <div class="btn-group">
-                <a href="#services" class="btn">Explore Services</a>
-                <a href="#extras" class="btn-outline">Facebook &amp; Blog Support</a>
+                <a href="#gallery" class="btn">Browse Gallery</a>
+                <a href="#services" class="btn-outline">Explore Services</a>
             </div>
         </section>
 
@@ -523,8 +631,11 @@
     </main>
 
     <footer>
-        <div class="container">
-            <p>Trinity Landscaping Starter Demo — Kennett, Toughkenamon &amp; around the tri-state line.</p>
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <img src="trinity-logo.jpg" alt="Trinity Landscaping, LLC logo" class="brand-logo">
+                <p>Trinity Landscaping Starter Demo — Kennett, Toughkenamon &amp; around the tri-state line.</p>
+            </div>
         </div>
     </footer>
 
