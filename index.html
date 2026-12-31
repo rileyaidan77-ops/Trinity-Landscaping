@@ -404,18 +404,16 @@
             margin-bottom: 8px;
         }
 
-        /* Facebook Stack & Connected Recent Posts */
-        .social-stack {
+        /* Unified Facebook + Blog Section */
+        .hub-card {
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-top: 4px solid var(--accent-indigo);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: var(--shadow-soft);
             display: grid;
             gap: 24px;
-        }
-
-        .facebook-feature-card {
-            min-height: 360px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: 22px;
         }
 
         .fb-plugin-shell {
@@ -426,94 +424,31 @@
             overflow: hidden;
         }
 
-        .connected-posts-panel {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-left: 5px solid var(--accent-lime);
-            border-radius: 16px;
-            padding: 26px;
-            box-shadow: var(--shadow-soft);
-        }
-
-        .connected-posts-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            gap: 12px;
-            flex-wrap: wrap;
-            margin-bottom: 18px;
-        }
-
-        .connected-posts-header h3 {
-            font-size: 1.45rem;
-        }
-
-        .connected-posts-header a {
-            font-family: var(--font-body);
-            font-weight: 600;
-            color: var(--accent-indigo);
-            text-decoration: none;
-            border-bottom: 1px solid currentColor;
-        }
-
-        @media (prefers-color-scheme: dark) {
-            .connected-posts-header a {
-                color: var(--accent-lime);
-            }
-        }
-
-        .recent-posts-grid {
+        .embedded-posts-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
             gap: 18px;
         }
 
-        .post-embed-card {
-            background: var(--surface-color);
+        .post-embed-slot {
+            background: var(--card-bg);
             border: 1px solid var(--border-color);
             border-top: 3px solid var(--accent-lime);
             border-radius: 12px;
-            padding: 20px;
+            padding: 18px;
+            min-height: 210px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            gap: 14px;
-            min-height: 195px;
+            gap: 12px;
         }
 
-        .post-embed-meta {
-            font-family: var(--font-heading);
-            font-size: 0.95rem;
-            font-weight: 700;
-            color: var(--accent-lime-deep);
-            letter-spacing: 0.04em;
-        }
-
-        .post-embed-card p {
-            color: var(--muted-text);
-            font-family: var(--font-body);
-            font-size: 0.98rem;
-        }
-
-        .post-embed-link {
-            align-self: flex-start;
-            font-family: var(--font-body);
-            font-weight: 600;
-            color: var(--accent-indigo);
-            text-decoration: none;
-            border-bottom: 1px solid currentColor;
-            padding-bottom: 2px;
-        }
-
-        @media (prefers-color-scheme: dark) {
-            .post-embed-link {
-                color: var(--accent-lime);
-            }
-        }
-
-        .blog-feature-card {
+        .hub-blog-divider {
+            border-top: 1px solid var(--border-color);
+            padding-top: 22px;
             display: flex;
-            flex-direction: column;
+            flex-wrap: wrap;
+            align-items: center;
             justify-content: space-between;
             gap: 18px;
         }
@@ -867,7 +802,7 @@
 </head>
 <body>
     <div id="fb-root"></div>
-    <script async defer crossorigin="anonymous" src="https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v21.0"></script>
+    <script async defer crossorigin="anonymous" src="https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v26.0"></script>
 
     <header class="site-header" id="site-header">
         <nav class="menu-bar" aria-label="Primary Menu">
@@ -941,74 +876,59 @@
             </div>
         </section>
 
-        <!-- 4. Facebook and Blog -->
+        <!-- 4. Facebook and Blog (Single Combined Section) -->
         <section id="extras" class="reveal">
             <div class="section-header">
                 <h2>Facebook and Blog</h2>
-                <p>Follow Trinity Landscapes, LLC on Facebook for recent job highlights and weather notices, with seasonal guides coming soon.</p>
+                <p>Follow Trinity Landscapes, LLC on Facebook for timeline updates and embedded posts, with seasonal guides coming soon.</p>
             </div>
 
-            <div class="social-stack">
-                <!-- Expanded Facebook Page Section -->
-                <div class="card facebook-feature-card">
-                    <div>
-                        <span class="tag-pill">Social</span>
-                        <h3>Facebook Page</h3>
-                        <p>Stay up to date with completed landscaping projects, seasonal reminders, and winter storm plowing notices directly on Trinity Landscapes, LLC's Facebook page.</p>
+            <div class="hub-card">
+                <div>
+                    <span class="tag-pill">Social</span>
+                    <h3>Facebook Page &amp; Embedded Posts</h3>
+                    <p>Browse the page timeline below and paste Andrew's three most recent public post URLs into the embed slots so they render directly on the page.</p>
+                </div>
+
+                <div class="fb-plugin-shell">
+                    <div class="fb-page"
+                         data-href="https://www.facebook.com/profile.php?id=100054312319740"
+                         data-tabs="timeline"
+                         data-width="500"
+                         data-height="420"
+                         data-adapt-container-width="true"
+                         data-lazy="true">
+                        <blockquote cite="https://www.facebook.com/profile.php?id=100054312319740" class="fb-xfbml-parse-ignore">
+                            <a href="https://www.facebook.com/profile.php?id=100054312319740" target="_blank" rel="noopener noreferrer">Trinity Landscapes, LLC on Facebook</a>
+                        </blockquote>
                     </div>
-                    <div class="fb-plugin-shell">
-                        <div class="fb-page"
+                </div>
+
+                <div class="embedded-posts-grid" aria-label="Embedded Facebook Post Slots">
+                    <div class="post-embed-slot">
+                        <div class="fb-post"
                              data-href="https://www.facebook.com/profile.php?id=100054312319740"
-                             data-tabs="timeline"
-                             data-width="1080"
-                             data-height="360"
-                             data-small-header="false"
-                             data-adapt-container-width="true"
-                             data-hide-cover="false"
-                             data-show-facepile="true">
-                            <blockquote cite="https://www.facebook.com/profile.php?id=100054312319740" class="fb-xfbml-parse-ignore">
-                                <a href="https://www.facebook.com/profile.php?id=100054312319740" target="_blank" rel="noopener noreferrer">Trinity Landscapes, LLC on Facebook</a>
-                            </blockquote>
-                        </div>
+                             data-width="350"
+                             data-lazy="true"></div>
+                        <a href="https://www.facebook.com/profile.php?id=100054312319740" target="_blank" rel="noopener noreferrer" class="card-link">Replace with Post 1 URL on Facebook</a>
                     </div>
-                    <div>
-                        <a href="https://www.facebook.com/profile.php?id=100054312319740" target="_blank" rel="noopener noreferrer" class="card-link">Open Facebook Page</a>
+                    <div class="post-embed-slot">
+                        <div class="fb-post"
+                             data-href="https://www.facebook.com/profile.php?id=100054312319740"
+                             data-width="350"
+                             data-lazy="true"></div>
+                        <a href="https://www.facebook.com/profile.php?id=100054312319740" target="_blank" rel="noopener noreferrer" class="card-link">Replace with Post 2 URL on Facebook</a>
                     </div>
-                </div>
-
-                <!-- Connected Section: 3 Most Recent Facebook Posts -->
-                <div class="connected-posts-panel" aria-label="Recent Facebook Posts">
-                    <div class="connected-posts-header">
-                        <h3>3 Most Recent Facebook Posts</h3>
-                        <a href="https://www.facebook.com/profile.php?id=100054312319740" target="_blank" rel="noopener noreferrer">View All on Facebook</a>
-                    </div>
-                    <div class="recent-posts-grid">
-                        <article class="post-embed-card">
-                            <div>
-                                <div class="post-embed-meta">Recent Post 1 &bull; Live Feed Link</div>
-                                <p>Opens the latest post stream on Trinity Landscapes, LLC's Facebook page (swap in a direct per-post URL when embedding a specific post).</p>
-                            </div>
-                            <a href="https://www.facebook.com/profile.php?id=100054312319740" target="_blank" rel="noopener noreferrer" class="post-embed-link">View Post on Facebook</a>
-                        </article>
-                        <article class="post-embed-card">
-                            <div>
-                                <div class="post-embed-meta">Recent Post 2 &bull; Live Feed Link</div>
-                                <p>Check recent seasonal upkeep photos, property cleanups, and service announcements from Andrew's crew.</p>
-                            </div>
-                            <a href="https://www.facebook.com/profile.php?id=100054312319740" target="_blank" rel="noopener noreferrer" class="post-embed-link">View Post on Facebook</a>
-                        </article>
-                        <article class="post-embed-card">
-                            <div>
-                                <div class="post-embed-meta">Recent Post 3 &bull; Live Feed Link</div>
-                                <p>See winter snow-plowing alerts, driveway clearing updates, and tristate availability notices.</p>
-                            </div>
-                            <a href="https://www.facebook.com/profile.php?id=100054312319740" target="_blank" rel="noopener noreferrer" class="post-embed-link">View Post on Facebook</a>
-                        </article>
+                    <div class="post-embed-slot">
+                        <div class="fb-post"
+                             data-href="https://www.facebook.com/profile.php?id=100054312319740"
+                             data-width="350"
+                             data-lazy="true"></div>
+                        <a href="https://www.facebook.com/profile.php?id=100054312319740" target="_blank" rel="noopener noreferrer" class="card-link">Replace with Post 3 URL on Facebook</a>
                     </div>
                 </div>
 
-                <!-- Blog Section Underneath Facebook -->
-                <div class="card blog-feature-card">
+                <div class="hub-blog-divider">
                     <div>
                         <span class="tag-pill">Resources</span>
                         <h3>Local Lawn &amp; Winter Blog</h3>
