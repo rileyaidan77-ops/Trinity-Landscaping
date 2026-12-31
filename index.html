@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Trinity Landscaping | Landscaping &amp; Snow Plowing — PA &amp; Tristate Region</title>
+    <title>Trinity Landscapes, LLC | Landscaping &amp; Snow Plowing — PA &amp; Tristate Region</title>
     <link rel="icon" type="image/jpeg" href="trinity-logo.jpg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -174,7 +174,7 @@
             margin-left: auto;
             font-family: var(--font-heading);
             font-weight: 700;
-            font-size: clamp(1.48rem, 2.5vw, 1.92rem);
+            font-size: clamp(1.42rem, 2.4vw, 1.88rem);
             letter-spacing: 0.02em;
             color: var(--bar-text);
             text-decoration: none;
@@ -402,6 +402,136 @@
             letter-spacing: 0.05em;
             color: var(--accent-lime-deep);
             margin-bottom: 8px;
+        }
+
+        /* Facebook Stack & Connected Recent Posts */
+        .social-stack {
+            display: grid;
+            gap: 24px;
+        }
+
+        .facebook-feature-card {
+            min-height: 360px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 22px;
+        }
+
+        .fb-plugin-shell {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 18px;
+            overflow: hidden;
+        }
+
+        .connected-posts-panel {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-left: 5px solid var(--accent-lime);
+            border-radius: 16px;
+            padding: 26px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .connected-posts-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+
+        .connected-posts-header h3 {
+            font-size: 1.45rem;
+        }
+
+        .connected-posts-header a {
+            font-family: var(--font-body);
+            font-weight: 600;
+            color: var(--accent-indigo);
+            text-decoration: none;
+            border-bottom: 1px solid currentColor;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .connected-posts-header a {
+                color: var(--accent-lime);
+            }
+        }
+
+        .recent-posts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+        }
+
+        .post-embed-card {
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-top: 3px solid var(--accent-lime);
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 14px;
+            min-height: 195px;
+        }
+
+        .post-embed-meta {
+            font-family: var(--font-heading);
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--accent-lime-deep);
+            letter-spacing: 0.04em;
+        }
+
+        .post-embed-card p {
+            color: var(--muted-text);
+            font-family: var(--font-body);
+            font-size: 0.98rem;
+        }
+
+        .post-embed-link {
+            align-self: flex-start;
+            font-family: var(--font-body);
+            font-weight: 600;
+            color: var(--accent-indigo);
+            text-decoration: none;
+            border-bottom: 1px solid currentColor;
+            padding-bottom: 2px;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .post-embed-link {
+                color: var(--accent-lime);
+            }
+        }
+
+        .blog-feature-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 18px;
+        }
+
+        .coming-soon-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: fit-content;
+            padding: 12px 22px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: var(--card-bg);
+            color: var(--muted-text);
+            font-family: var(--font-body);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: not-allowed;
         }
 
         /* Gallery Section (50 Slots + Cornerstone-Style Scroller) */
@@ -712,7 +842,7 @@
                 margin-left: 0;
                 padding: 6px 0;
                 border-left: none;
-                font-size: 1.55rem;
+                font-size: 1.5rem;
             }
             .menu-links a {
                 padding: 10px 10px;
@@ -736,6 +866,9 @@
     </style>
 </head>
 <body>
+    <div id="fb-root"></div>
+    <script async defer crossorigin="anonymous" src="https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v21.0"></script>
+
     <header class="site-header" id="site-header">
         <nav class="menu-bar" aria-label="Primary Menu">
             <ul class="menu-links">
@@ -746,8 +879,8 @@
                 <li><a href="#gallery">Gallery</a></li>
             </ul>
             <a href="#about" class="brand-name">
-                <img src="trinity-logo.jpg" alt="Trinity Landscaping, LLC logo" class="brand-logo">
-                <span>Trinity Landscaping</span>
+                <img src="trinity-logo.jpg" alt="Trinity Landscapes, LLC logo" class="brand-logo">
+                <span>Trinity Landscapes, LLC</span>
             </a>
         </nav>
         <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
@@ -758,10 +891,10 @@
         <section id="about" class="hero reveal">
             <div class="area-badge">Based in PA &bull; Serving the DE, PA &amp; MD Tristate Region</div>
             <h1>Reliable landscaping &amp; snow plowing without the runaround.</h1>
-            <p>Trinity Landscaping is based in Pennsylvania and provides full-service landscaping and dependable snow plowing for residential and commercial properties across the tristate region.</p>
+            <p>Trinity Landscapes, LLC is based in Pennsylvania and provides full-service landscaping and dependable snow plowing for residential and commercial properties across the tristate region.</p>
             <div class="btn-group">
                 <a href="#services" class="btn">Explore Services</a>
-                <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="btn-outline">Visit Facebook Page</a>
+                <a href="https://www.facebook.com/profile.php?id=100054312319740" target="_blank" rel="noopener noreferrer" class="btn-outline">Visit Facebook Page</a>
             </div>
         </section>
 
@@ -812,19 +945,76 @@
         <section id="extras" class="reveal">
             <div class="section-header">
                 <h2>Facebook and Blog</h2>
-                <p>Follow along on Facebook for weather notices and job highlights, and check back for seasonal property guides.</p>
+                <p>Follow Trinity Landscapes, LLC on Facebook for recent job highlights and weather notices, with seasonal guides coming soon.</p>
             </div>
-            <div class="grid-2">
-                <div class="card">
-                    <span class="tag-pill">Social</span>
-                    <h3>Facebook Page</h3>
-                    <p>View recent completed jobs, seasonal reminders, and winter storm updates directly on Trinity Landscaping's Facebook page.</p>
-                    <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="card-link">Open Facebook</a>
+
+            <div class="social-stack">
+                <!-- Expanded Facebook Page Section -->
+                <div class="card facebook-feature-card">
+                    <div>
+                        <span class="tag-pill">Social</span>
+                        <h3>Facebook Page</h3>
+                        <p>Stay up to date with completed landscaping projects, seasonal reminders, and winter storm plowing notices directly on Trinity Landscapes, LLC's Facebook page.</p>
+                    </div>
+                    <div class="fb-plugin-shell">
+                        <div class="fb-page"
+                             data-href="https://www.facebook.com/profile.php?id=100054312319740"
+                             data-tabs="timeline"
+                             data-width="1080"
+                             data-height="360"
+                             data-small-header="false"
+                             data-adapt-container-width="true"
+                             data-hide-cover="false"
+                             data-show-facepile="true">
+                            <blockquote cite="https://www.facebook.com/profile.php?id=100054312319740" class="fb-xfbml-parse-ignore">
+                                <a href="https://www.facebook.com/profile.php?id=100054312319740" target="_blank" rel="noopener noreferrer">Trinity Landscapes, LLC on Facebook</a>
+                            </blockquote>
+                        </div>
+                    </div>
+                    <div>
+                        <a href="https://www.facebook.com/profile.php?id=100054312319740" target="_blank" rel="noopener noreferrer" class="card-link">Open Facebook Page</a>
+                    </div>
                 </div>
-                <div class="card">
-                    <span class="tag-pill">Resources</span>
-                    <h3>Local Lawn &amp; Winter Blog</h3>
-                    <p>Practical seasonal tips covering mowing schedules, bed maintenance, mulching, and snow-plowing prep for tristate properties.</p>
+
+                <!-- Connected Section: 3 Most Recent Facebook Posts -->
+                <div class="connected-posts-panel" aria-label="Recent Facebook Posts">
+                    <div class="connected-posts-header">
+                        <h3>3 Most Recent Facebook Posts</h3>
+                        <a href="https://www.facebook.com/profile.php?id=100054312319740" target="_blank" rel="noopener noreferrer">View All on Facebook</a>
+                    </div>
+                    <div class="recent-posts-grid">
+                        <article class="post-embed-card">
+                            <div>
+                                <div class="post-embed-meta">Recent Post 1 &bull; Live Feed Link</div>
+                                <p>Opens the latest post stream on Trinity Landscapes, LLC's Facebook page (swap in a direct per-post URL when embedding a specific post).</p>
+                            </div>
+                            <a href="https://www.facebook.com/profile.php?id=100054312319740" target="_blank" rel="noopener noreferrer" class="post-embed-link">View Post on Facebook</a>
+                        </article>
+                        <article class="post-embed-card">
+                            <div>
+                                <div class="post-embed-meta">Recent Post 2 &bull; Live Feed Link</div>
+                                <p>Check recent seasonal upkeep photos, property cleanups, and service announcements from Andrew's crew.</p>
+                            </div>
+                            <a href="https://www.facebook.com/profile.php?id=100054312319740" target="_blank" rel="noopener noreferrer" class="post-embed-link">View Post on Facebook</a>
+                        </article>
+                        <article class="post-embed-card">
+                            <div>
+                                <div class="post-embed-meta">Recent Post 3 &bull; Live Feed Link</div>
+                                <p>See winter snow-plowing alerts, driveway clearing updates, and tristate availability notices.</p>
+                            </div>
+                            <a href="https://www.facebook.com/profile.php?id=100054312319740" target="_blank" rel="noopener noreferrer" class="post-embed-link">View Post on Facebook</a>
+                        </article>
+                    </div>
+                </div>
+
+                <!-- Blog Section Underneath Facebook -->
+                <div class="card blog-feature-card">
+                    <div>
+                        <span class="tag-pill">Resources</span>
+                        <h3>Local Lawn &amp; Winter Blog</h3>
+                        <p>Practical seasonal tips from Andrew covering mowing schedules, bed maintenance, mulching, and snow-plowing prep for tristate properties.</p>
+                    </div>
+                    <button type="button" class="coming-soon-btn" disabled aria-disabled="true">Coming Soon...</button>
                 </div>
             </div>
         </section>
@@ -833,7 +1023,7 @@
         <section id="gallery" class="bottom-gallery reveal">
             <div class="section-header">
                 <h2>Gallery</h2>
-                <p>50 open photo slots ready for Trinity Landscaping jobs. Click any slot for fullscreen; scroll or drag to browse.</p>
+                <p>50 open photo slots ready for Trinity Landscapes, LLC jobs. Click any slot for fullscreen; scroll or drag to browse.</p>
             </div>
             <div class="gallery-box" id="gallery-box">
                 <div class="gallery-top-bar">
@@ -859,10 +1049,10 @@
     <footer>
         <div class="container footer-inner">
             <div class="footer-brand">
-                <img src="trinity-logo.jpg" alt="Trinity Landscaping, LLC logo" class="brand-logo">
-                <p>Trinity Landscaping &mdash; Based in PA, serving the DE, PA &amp; MD tristate region.</p>
+                <img src="trinity-logo.jpg" alt="Trinity Landscapes, LLC logo" class="brand-logo">
+                <p>Trinity Landscapes, LLC &mdash; Based in PA, serving the DE, PA &amp; MD tristate region.</p>
             </div>
-            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="footer-link">Facebook</a>
+            <a href="https://www.facebook.com/profile.php?id=100054312319740" target="_blank" rel="noopener noreferrer" class="footer-link">Facebook</a>
         </div>
     </footer>
 
